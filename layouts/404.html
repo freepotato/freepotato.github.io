@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="page-head notfound">
+  <h1 class="page-title">这一页不在地图上。</h1>
+  <p class="page-lede">也许是链接写错了，也许是这篇笔记已经被重新整理。回到首页，或者去星图里找找看。</p>
+  <div class="page-foot-links">
+    <a href="{{ site.Home.RelPermalink }}">回到首页</a>
+    <a href="{{ (site.GetPage "/map").RelPermalink }}">打开星图</a>
+  </div>
+</div>
+{{ end }}

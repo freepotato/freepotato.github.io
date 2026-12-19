@@ -1,0 +1,8 @@
+<footer class="site-foot">
+  <span>© {{ now.Year }} {{ site.Title }}</span>
+  <span class="foot-note">慢慢写，写清楚。</span>
+  <span class="foot-rss">
+    <a href="{{ printf "%sindex.xml" (site.GetPage "/essays").RelPermalink }}">随笔 RSS</a>
+    <a href="{{ printf "%sindex.xml" (site.GetPage "/knowledge").RelPermalink }}">知识库 RSS</a>
+  </span>
+</footer>

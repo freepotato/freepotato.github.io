@@ -1,0 +1,7 @@
+{{- $label := .Section -}}
+{{- if eq .Section "knowledge" -}}
+  {{- $label = "知识" -}}
+{{- else if eq .Section "essays" -}}
+  {{- $label = "随笔" -}}
+{{- end -}}
+{{- return $label -}}

@@ -1,0 +1,42 @@
+baseURL = "https://freepotato.github.io/"
+locale = "zh-CN"
+timeZone = "Asia/Shanghai"
+defaultContentLanguage = "zh"
+title = "free potato"
+enableRobotsTXT = true
+summaryLength = 70
+
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+home = ["HTML", "RSS", "JSON", "appfeed"]
+
+# App 全量数据：/posts.json（含正文，供 iOS 客户端离线缓存）
+[outputFormats.appfeed]
+mediaType = "application/json"
+baseName = "posts"
+isPlainText = true
+notAlternative = true
+
+[params]
+  appName = "freepotato"
+  description = "自由土豆 · 一个原子化的个人知识库：认知、兴趣与事业。"
+  tagline = "把零散的知识，连成一片。"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[related]
+  threshold = 10
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10

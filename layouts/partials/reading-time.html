@@ -1,0 +1,8 @@
+{{- /* 中英混排阅读时长：中文 400 字/分钟，西文 220 词/分钟，向上取整，最少 1 分钟 */ -}}
+{{- $plain := .Plain | plainify -}}
+{{- $han := len (findRE `[\p{Han}]` $plain) -}}
+{{- $latin := replaceRE `[\p{Han}]` " " $plain -}}
+{{- $words := len (findRE `[A-Za-z0-9][A-Za-z0-9'_-]*` $latin) -}}
+{{- $minutes := math.Ceil (add (div (float $han) 400.0) (div (float $words) 220.0)) -}}
+{{- if lt $minutes 1.0 }}{{ $minutes = 1.0 }}{{ end -}}
+{{- return (int $minutes) -}}

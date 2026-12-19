@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="type-{{ with .Section }}{{ . }}{{ else }}page{{ end }}{{ if .IsHome }} is-home{{ end }}{{ if eq .Layout "map" }} page-map{{ end }}" data-index="{{ printf "%sindex.json" site.Home.RelPermalink }}">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  {{ if and .IsPage (ne .Layout "map") }}<div class="progress" id="progress" aria-hidden="true"></div>{{ end }}
+
+  {{ partial "topbar.html" . }}
+
+  <div class="app">
+    <main class="page" id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+  </div>
+
+  {{ partial "menu.html" . }}
+  {{ partial "about.html" . }}
+
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  {{ $app := resources.Get "js/app.js" | minify | fingerprint }}
+  <script src="{{ $app.RelPermalink }}" defer></script>
+  {{ $sitejs := resources.Get "js/site.js" | fingerprint }}
+  <script src="{{ $sitejs.RelPermalink }}" defer></script>
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>

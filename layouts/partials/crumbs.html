@@ -1,0 +1,8 @@
+{{- $anc := .Ancestors.Reverse -}}
+<nav class="crumbs" aria-label="面包屑">
+  {{- range $anc -}}
+    {{- if not .IsHome -}}
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end -}}
+  {{- end -}}
+</nav>

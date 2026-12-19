@@ -1,0 +1,15 @@
+{{- $out := slice -}}
+{{- range . -}}
+  {{- $path := strings.TrimSuffix "/" (strings.TrimPrefix "knowledge/" (replace .File.Dir "\\" "/")) -}}
+  {{- $out = $out | append (dict
+      "path" $path
+      "title" .Title
+      "url" .RelPermalink
+      "count" (len .RegularPagesRecursive)
+      "description" (.Description | default "")
+  ) -}}
+  {{- with .Sections -}}
+    {{- $out = $out | append (partial "domain-list.html" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

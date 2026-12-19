@@ -1,0 +1,34 @@
+{{- $posts := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "knowledge" "essays") -}}
+  {{- $domain := "" -}}
+  {{- if eq .Section "knowledge" -}}
+    {{- $domain = strings.TrimSuffix "/" (strings.TrimPrefix "knowledge/" (replace .File.Dir "\\" "/")) -}}
+  {{- else -}}
+    {{- $domain = "随笔" -}}
+  {{- end -}}
+  {{- $summary := .RawSummary | default (.Summary | plainify | htmlUnescape | chomp) -}}
+  {{- $posts = $posts | append (dict
+      "id" (strings.TrimSuffix ".md" (replace .File.Path "\\" "/"))
+      "title" .Title
+      "url" .RelPermalink
+      "section" .Section
+      "sectionTitle" (partial "section-title.html" .)
+      "domain" $domain
+      "date" (.Date.Format "2006-01-02")
+      "dateLabel" (partial "date-short.html" .Date)
+      "updated" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "tags" (.Params.tags | default slice)
+      "summary" ($summary | truncate 110)
+      "text" (.Plain | truncate 400)
+      "reading" (partial "reading-time.html" .)
+      "wordCount" .WordCount
+  ) -}}
+{{- end -}}
+{{- $ksec := site.GetPage "/knowledge" -}}
+{{- dict
+    "version" 1
+    "generated" (now.Format "2006-01-02T15:04:05Z07:00")
+    "site" (dict "title" site.Title "url" site.BaseURL)
+    "posts" $posts
+    "domains" (partial "domain-list.html" $ksec.Sections)
+  | jsonify -}}

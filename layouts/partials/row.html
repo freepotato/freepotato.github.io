@@ -1,0 +1,19 @@
+{{- $domain := partial "domain.html" . -}}
+<a class="row" href="{{ .RelPermalink }}" data-kind="{{ .Section }}" data-domain="{{ $domain }}" data-title="{{ .Title }}">
+  <time class="row-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date-short.html" .Date }}</time>
+  <span class="row-main">
+    <span class="row-title">{{ .Title }}</span>
+    <span class="row-meta">
+      {{- if eq .Section "knowledge" -}}
+      <span class="row-domain">{{ $domain }}</span>
+      {{- else -}}
+      <span class="row-domain">随笔</span>
+      {{- end -}}
+      {{- with .Params.tags -}}
+      <span class="meta-sep">·</span>
+      <span class="row-tags">{{ range $i, $t := . }}{{ if $i }}<span class="tag-dot">·</span>{{ end }}<span class="hash">#</span>{{ $t }}{{ end }}</span>
+      {{- end -}}
+    </span>
+  </span>
+  <span class="row-kind"><i class="kind-dot kind-{{ .Section }}"></i>{{ if eq .Section "knowledge" }}知识{{ else }}随笔{{ end }}</span>
+</a>

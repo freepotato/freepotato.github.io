@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ partial "crumbs.html" . }}
+<header class="page-head">
+  <p class="eyebrow">{{ .Section | humanize }} · 列表</p>
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="page-lede">{{ . }}</p>
+  {{- end }}
+  <div class="page-meta">{{ len .RegularPages }} 条</div>
+</header>
+<div class="stream stream-list">
+  {{- range .RegularPages.ByDate.Reverse }}
+  {{ partial "row.html" . }}
+  {{- end }}
+</div>
+{{ end }}

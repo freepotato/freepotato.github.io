@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $essays := .RegularPages.ByDate.Reverse -}}
+<header class="page-head page-head-center">
+  <h1 class="page-title">{{ .Title }}</h1>
+</header>
+
+<div class="essay-list">
+  {{- range $essays.GroupByDate "2006" }}
+  <section class="year-group" id="y-{{ .Key }}">
+    <div class="year-head">
+      <span>{{ .Key }}</span>
+      <em>{{ len .Pages }} 篇</em>
+    </div>
+    {{- range .Pages }}
+    {{ partial "essay-row.html" . }}
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{ end }}

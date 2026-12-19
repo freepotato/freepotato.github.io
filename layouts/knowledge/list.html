@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $isTop := .Parent.IsHome -}}
+{{- $pages := .RegularPagesRecursive.ByDate.Reverse -}}
+{{- $ksec := site.GetPage "/knowledge" -}}
+{{- $tops := $ksec.Sections -}}
+{{- $dir := strings.TrimSuffix "/" (replace .File.Dir "\\" "/") -}}
+{{- $domainPath := strings.TrimPrefix "knowledge/" $dir -}}
+{{- $currentTop := "" -}}
+{{- if $domainPath }}{{ $currentTop = index (split $domainPath "/") 0 }}{{ end -}}
+{{- $topPage := $ksec -}}
+{{- if $currentTop }}{{ $topPage = site.GetPage (printf "/knowledge/%s" $currentTop) }}{{ end -}}
+
+<header class="page-head page-head-center">
+  <h1 class="page-title">{{ .Title }}</h1>
+</header>
+
+<nav class="domain-nav" aria-label="知识领域">
+  <a class="{{ if $isTop }}is-active{{ end }}" href="{{ $ksec.RelPermalink }}">全部</a>
+  {{- range $tops }}
+  <a class="{{ if eq .Title $currentTop }}is-active{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- end }}
+</nav>
+
+{{- if and (not $isTop) $topPage.Sections }}
+<nav class="sub-nav" aria-label="子领域">
+  {{- range $topPage.Sections }}
+  <a class="{{ if hasPrefix $domainPath (printf "%s/%s" $currentTop .Title) }}is-active{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- end }}
+</nav>
+{{- end }}
+
+<div class="page-list">
+  {{- range $pages }}
+  {{ partial "row.html" . }}
+  {{- end }}
+</div>
+<p class="stream-empty" hidden>这个领域下还没有笔记。</p>
+
+{{- if not $isTop }}
+<div class="page-foot-links">
+  <a href="{{ $ksec.RelPermalink }}">返回知识</a>
+</div>
+{{- end }}
+{{ end }}

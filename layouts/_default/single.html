@@ -1,0 +1,99 @@
+{{ define "main" }}
+{{- $isKnowledge := eq .Section "knowledge" -}}
+{{- $hasToc := false -}}
+{{- with .Fragments }}{{ if gt (len .Identifiers) 1 }}{{ $hasToc = true }}{{ end }}{{ end -}}
+<div class="post-wrap">
+  <article class="post">
+    {{- if $isKnowledge }}
+    {{ partial "crumbs.html" . }}
+    {{- else }}
+    <nav class="crumbs" aria-label="面包屑"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></nav>
+    {{- end }}
+
+    <header class="post-head">
+      <h1 class="post-title">{{ .Title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ partial "date-short.html" .Date }}, {{ .Date.Year }}</time>
+        <span class="meta-sep">·</span>
+        <span>{{ partial "reading-time.html" . }} 分钟</span>
+        {{- with .Params.tags }}
+        <span class="meta-sep">·</span>
+        <span class="post-tags">
+          {{- range . }}<button class="tag-link" type="button" data-search-tag="{{ . }}">#{{ . }}</button>{{ end -}}
+        </span>
+        {{- end }}
+      </div>
+      {{- with .RawSummary }}
+      <p class="post-summary">{{ . }}</p>
+      {{- end }}
+    </header>
+
+    {{- if $hasToc }}
+    <details class="toc-inline">
+      <summary>目录</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{- end }}
+
+    <div class="post-body">
+      {{ .Content }}
+    </div>
+
+    {{- if $isKnowledge }}
+    {{- $same := where .Parent.RegularPages "Permalink" "ne" .Permalink }}
+    {{- $related := where (site.RegularPages.Related .) "Section" "knowledge" }}
+    {{- if $same }}{{ $related = complement $same $related }}{{ end }}
+    {{- if or $same $related }}
+    <section class="post-related">
+      <div class="related-head"><span class="side-label">继续阅读</span></div>
+      {{- with $same }}
+      <div class="related-group">
+        <div class="related-label">同领域</div>
+        {{- range first 3 . }}
+        <a class="related-row" href="{{ .RelPermalink }}">
+          <span class="related-title">{{ .Title }}</span>
+          <span class="related-meta">{{ partial "domain.html" . }} · {{ .Date.Format "Jan 2006" }}</span>
+        </a>
+        {{- end }}
+      </div>
+      {{- end }}
+      {{- with $related }}
+      <div class="related-group">
+        <div class="related-label">标签相连</div>
+        {{- range first 4 . }}
+        <a class="related-row" href="{{ .RelPermalink }}">
+          <span class="related-title">{{ .Title }}</span>
+          <span class="related-meta">{{ partial "domain.html" . }} · {{ .Date.Format "Jan 2006" }}</span>
+        </a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </section>
+    {{- end }}
+    {{- else if eq .Section "essays" }}
+    {{- $related := where (site.RegularPages.Related .) "Section" "essays" }}
+    {{- if lt (len $related) 1 }}
+    {{- $related = first 3 (where (where site.RegularPages "Section" "essays") "Permalink" "ne" .Permalink) }}
+    {{- end }}
+    {{- with $related }}
+    <section class="post-related">
+      <div class="related-head"><span class="side-label">更多随笔</span></div>
+      {{- range first 3 . }}
+      <a class="related-row" href="{{ .RelPermalink }}">
+        <span class="related-title">{{ .Title }}</span>
+        <span class="related-meta">{{ .Date.Format "Jan 2006" }}</span>
+      </a>
+      {{- end }}
+    </section>
+    {{- end }}
+    {{- end }}
+
+    <footer class="post-foot">
+      <div>
+        <a href="{{ .Parent.RelPermalink }}">返回 {{ .Parent.Title }}</a>
+      </div>
+      <div class="post-foot-right">{{ partial "section-title.html" . }} · {{ partial "date-short.html" .Date }}, {{ .Date.Year }}</div>
+    </footer>
+  </article>
+</div>
+{{ end }}

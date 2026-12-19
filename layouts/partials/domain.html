@@ -1,0 +1,8 @@
+{{- $domain := "" -}}
+{{- if eq .Section "knowledge" -}}
+  {{- $dir := replace .File.Dir "\\" "/" -}}
+  {{- $domain = strings.TrimSuffix "/" (strings.TrimPrefix "knowledge/" $dir) -}}
+{{- else if eq .Section "essays" -}}
+  {{- $domain = "随笔" -}}
+{{- end -}}
+{{- return $domain -}}

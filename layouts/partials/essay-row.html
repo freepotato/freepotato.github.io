@@ -1,0 +1,13 @@
+{{- $summary := .RawSummary | default (.Summary | plainify | htmlUnescape | chomp) -}}
+<a class="essay-row" href="{{ .RelPermalink }}" data-kind="{{ .Section }}" data-title="{{ .Title }}">
+  <time class="essay-date" datetime="{{ .Date.Format "2006-01-02" }}">
+    <span class="essay-day">{{ partial "date-short.html" .Date }}</span>
+  </time>
+  <span class="essay-main">
+    <span class="essay-title">{{ .Title }}</span>
+    <span class="essay-summary">{{ $summary | truncate 96 }}</span>
+    {{- with .Params.tags }}
+    <span class="essay-tags">{{ range $i, $t := . }}{{ if $i }}<span class="tag-dot">·</span>{{ end }}<span class="hash">#</span>{{ $t }}{{ end }}</span>
+    {{- end }}
+  </span>
+</a>

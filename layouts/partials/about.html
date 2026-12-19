@@ -1,0 +1,18 @@
+<div class="layer about-layer" id="about-layer" hidden>
+  <button class="layer-backdrop" type="button" data-about-close aria-label="关闭关于窗口"></button>
+  <section class="about-card" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <button class="round-btn about-close" type="button" data-about-close aria-label="关闭">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <h2 id="about-title">关于自由土豆</h2>
+    <p class="about-lede">一个安静的个人知识库。</p>
+    <p>知识按认知、兴趣与事业生长，随笔收留那些还没有长成体系的想法。这里不追更新频率，只留下值得反复回看的东西。</p>
+    <p class="about-quote">写作即思考。</p>
+    <div class="about-meta">
+      <span>{{ len (where site.RegularPages "Section" "knowledge") }} 篇知识</span>
+      <span>{{ len (where site.RegularPages "Section" "essays") }} 篇随笔</span>
+    </div>
+  </section>
+</div>

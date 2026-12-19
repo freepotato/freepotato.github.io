@@ -1,0 +1,58 @@
+{{ define "main" }}
+<div class="map-shell" id="map-shell" data-mode="tree">
+  <div class="map-top">
+    <div class="map-heading">
+      <h1>星图</h1>
+    </div>
+    <div class="map-modes" role="tablist" aria-label="地图视图">
+      <button type="button" class="is-active" data-map-mode="tree" role="tab" aria-selected="true">脉络</button>
+      <button type="button" data-map-mode="graph" role="tab" aria-selected="false">星图</button>
+    </div>
+  </div>
+
+  <div class="map-stage" id="map-stage" data-index="{{ printf "%sindex.json" site.Home.RelPermalink }}">
+    <svg id="map-svg" role="img" aria-label="知识关系地图">
+      <g class="map-viewport">
+        <g class="map-links"></g>
+        <g class="map-nodes"></g>
+      </g>
+    </svg>
+
+    <div class="map-loading" id="map-loading"><span class="loading-dot" aria-hidden="true"></span>正在铺开索引…</div>
+
+    <div class="map-toolbar">
+      <label class="map-search">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <input id="map-search" type="search" placeholder="在图中查找…" autocomplete="off" spellcheck="false" aria-label="在地图中查找">
+        <button type="button" class="map-search-clear" id="map-clear" hidden aria-label="清除">×</button>
+      </label>
+      <div class="map-zoom" role="group" aria-label="缩放">
+        <button type="button" data-zoom="in" aria-label="放大">+</button>
+        <button type="button" data-zoom="out" aria-label="缩小">−</button>
+        <button type="button" data-zoom="reset" aria-label="回到全图">⌂</button>
+        <button type="button" class="map-expand" data-tree-toggle aria-label="全部展开领域">全展开</button>
+      </div>
+    </div>
+
+    <div class="map-legend" id="map-legend">
+      <span class="legend-item"><i class="legend-dot kind-knowledge"></i>知识</span>
+      <span class="legend-item"><i class="legend-dot kind-essays"></i>随笔</span>
+      <span class="legend-sep" aria-hidden="true"></span>
+      <span class="legend-item legend-line"><i></i>共同标签</span>
+    </div>
+
+    <div class="map-hint" id="map-hint"></div>
+    <div class="map-error" id="map-error" hidden></div>
+  </div>
+
+  <aside class="map-panel" id="map-panel" hidden aria-live="polite"></aside>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+{{ $map := resources.Get "js/map.js" | minify | fingerprint }}
+<script src="{{ $map.RelPermalink }}" defer></script>
+{{ end }}

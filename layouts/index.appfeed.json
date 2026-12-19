@@ -1,0 +1,38 @@
+{{- $posts := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "knowledge" "essays") -}}
+  {{- $domain := "" -}}
+  {{- if eq .Section "knowledge" -}}
+    {{- $domain = strings.TrimSuffix "/" (strings.TrimPrefix "knowledge/" (replace .File.Dir "\\" "/")) -}}
+  {{- else -}}
+    {{- $domain = "随笔" -}}
+  {{- end -}}
+  {{- $summary := .RawSummary | default (.Summary | plainify | htmlUnescape | chomp) -}}
+  {{- $posts = $posts | append (dict
+      "id" (strings.TrimSuffix ".md" (replace .File.Path "\\" "/"))
+      "title" .Title
+      "url" .RelPermalink
+      "section" .Section
+      "sectionTitle" (partial "section-title.html" .)
+      "domain" $domain
+      "tags" (.Params.tags | default slice)
+      "date" (.Date.Format "2006-01-02")
+      "updated" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "reading" (partial "reading-time.html" .)
+      "wordCount" .WordCount
+      "summary" ($summary | truncate 120)
+      "html" (.Content | string)
+      "text" (.Plain | chomp)
+  ) -}}
+{{- end -}}
+{{- dict
+    "version" 1
+    "generated" (now.Format "2006-01-02T15:04:05Z07:00")
+    "site" (dict
+      "title" site.Title
+      "description" site.Params.description
+      "url" site.BaseURL
+      "language" site.Language.Lang
+      "app" (site.Params.appName | default site.Title))
+    "count" (len $posts)
+    "posts" $posts
+  | jsonify -}}
