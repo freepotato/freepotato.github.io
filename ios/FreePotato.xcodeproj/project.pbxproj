@@ -1,0 +1,342 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		023C306FB54D77F7345DAA55 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = F007FC5760382AE70D23121D /* Components.swift */; };
+		04A36961BF5D8C0431B60BC4 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00720CBDC37EA801987469C /* SearchView.swift */; };
+		1008AD6783BC645E14C60154 /* EssaysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF71B63C71DAE7C46E5FA39 /* EssaysView.swift */; };
+		1C47F6DDB595D8D32C35C9AE /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBF9CBADE8E00151FE479B7D /* PostDetailView.swift */; };
+		2041B512377F8B67EACEEA92 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A8613A2D5B90DE6AD71B65B /* RootView.swift */; };
+		45F968AA548258DFE28A5392 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCADD325A093E51699AA8D31 /* SmokeTests.swift */; };
+		7B3CFFE120F3C69375251F06 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF8307DD84DF59BB5886DC7 /* Theme.swift */; };
+		7CB0F5C909D1C59B05F2B6D6 /* PostDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00B2BA5561536A755D2A065 /* PostDocument.swift */; };
+		AB2184C3C6FD162FB6E65D26 /* FeedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E957EBA04365099BCE1559DE /* FeedStore.swift */; };
+		BB356CB270BDDF6620F22224 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B4F1251219A10C96E3443552 /* Assets.xcassets */; };
+		C1C0EEF86332967E505500AC /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6523137FDA31727E4AB62FAF /* HomeView.swift */; };
+		D30D9B5BA5903FE906EE8D53 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BDA86845C5998BB320275CE /* Models.swift */; };
+		DBEE72F8FE22CFC274D32DE8 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62B79485EDA7EB4FB16D4767 /* LibraryView.swift */; };
+		EF7E50991FB9123F0C30D2A6 /* FreePotatoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AA923CCE3F37B688BE637FC /* FreePotatoApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		134935795B26603AFF19A880 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 90896FBFD36B5F686D6273FA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 33CF6E399578917DED34A0E6;
+			remoteInfo = FreePotato;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2BDA86845C5998BB320275CE /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		3CF8307DD84DF59BB5886DC7 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		4AA941057745585F1A8FEA5C /* FreePotatoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FreePotatoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A8613A2D5B90DE6AD71B65B /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		62B79485EDA7EB4FB16D4767 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		6523137FDA31727E4AB62FAF /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		95D7C56077ED2746CF9805C8 /* FreePotato.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FreePotato.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9AA923CCE3F37B688BE637FC /* FreePotatoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreePotatoApp.swift; sourceTree = "<group>"; };
+		B00720CBDC37EA801987469C /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		B4F1251219A10C96E3443552 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BCADD325A093E51699AA8D31 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		CAF71B63C71DAE7C46E5FA39 /* EssaysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EssaysView.swift; sourceTree = "<group>"; };
+		CFC6E36AD4AF04AD97F30F9D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		DBF9CBADE8E00151FE479B7D /* PostDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailView.swift; sourceTree = "<group>"; };
+		E957EBA04365099BCE1559DE /* FeedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedStore.swift; sourceTree = "<group>"; };
+		F007FC5760382AE70D23121D /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		F00B2BA5561536A755D2A065 /* PostDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDocument.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		045F7B808737C7D310EF1B71 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				95D7C56077ED2746CF9805C8 /* FreePotato.app */,
+				4AA941057745585F1A8FEA5C /* FreePotatoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4D5E12B383321725508A9C23 = {
+			isa = PBXGroup;
+			children = (
+				EF20F0E3FFF1115F7D0D46E7 /* FreePotato */,
+				D1BF191C76BC3273D1F6441C /* FreePotatoUITests */,
+				045F7B808737C7D310EF1B71 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		94C5649261B6DB9332418112 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F007FC5760382AE70D23121D /* Components.swift */,
+				CAF71B63C71DAE7C46E5FA39 /* EssaysView.swift */,
+				6523137FDA31727E4AB62FAF /* HomeView.swift */,
+				62B79485EDA7EB4FB16D4767 /* LibraryView.swift */,
+				DBF9CBADE8E00151FE479B7D /* PostDetailView.swift */,
+				5A8613A2D5B90DE6AD71B65B /* RootView.swift */,
+				B00720CBDC37EA801987469C /* SearchView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D1BF191C76BC3273D1F6441C /* FreePotatoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				BCADD325A093E51699AA8D31 /* SmokeTests.swift */,
+			);
+			path = FreePotatoUITests;
+			sourceTree = "<group>";
+		};
+		EF20F0E3FFF1115F7D0D46E7 /* FreePotato */ = {
+			isa = PBXGroup;
+			children = (
+				94C5649261B6DB9332418112 /* Views */,
+				B4F1251219A10C96E3443552 /* Assets.xcassets */,
+				E957EBA04365099BCE1559DE /* FeedStore.swift */,
+				9AA923CCE3F37B688BE637FC /* FreePotatoApp.swift */,
+				CFC6E36AD4AF04AD97F30F9D /* Info.plist */,
+				2BDA86845C5998BB320275CE /* Models.swift */,
+				F00B2BA5561536A755D2A065 /* PostDocument.swift */,
+				3CF8307DD84DF59BB5886DC7 /* Theme.swift */,
+			);
+			path = FreePotato;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		33CF6E399578917DED34A0E6 /* FreePotato */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B24407CDBF705B852EE431C /* Build configuration list for PBXNativeTarget "FreePotato" */;
+			buildPhases = (
+				4B9CA792173F4F4AFEFDFA8D /* Sources */,
+				21F9F79F26F49ADF675F5410 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FreePotato;
+			packageProductDependencies = (
+			);
+			productName = FreePotato;
+			productReference = 95D7C56077ED2746CF9805C8 /* FreePotato.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F9FF0FFB47418DE3BE6EFF77 /* FreePotatoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E2D1D3C4F28AD1A8C332FE4C /* Build configuration list for PBXNativeTarget "FreePotatoUITests" */;
+			buildPhases = (
+				5AD44DAEF971AF886A1BDD00 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				93DCB90D1EAA9E7C3E1444BC /* PBXTargetDependency */,
+			);
+			name = FreePotatoUITests;
+			packageProductDependencies = (
+			);
+			productName = FreePotatoUITests;
+			productReference = 4AA941057745585F1A8FEA5C /* FreePotatoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		90896FBFD36B5F686D6273FA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					F9FF0FFB47418DE3BE6EFF77 = {
+						TestTargetID = 33CF6E399578917DED34A0E6;
+					};
+				};
+			};
+			buildConfigurationList = C13140AE28EBF886121246C5 /* Build configuration list for PBXProject "FreePotato" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4D5E12B383321725508A9C23;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 045F7B808737C7D310EF1B71 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				33CF6E399578917DED34A0E6 /* FreePotato */,
+				F9FF0FFB47418DE3BE6EFF77 /* FreePotatoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		21F9F79F26F49ADF675F5410 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB356CB270BDDF6620F22224 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4B9CA792173F4F4AFEFDFA8D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				023C306FB54D77F7345DAA55 /* Components.swift in Sources */,
+				1008AD6783BC645E14C60154 /* EssaysView.swift in Sources */,
+				AB2184C3C6FD162FB6E65D26 /* FeedStore.swift in Sources */,
+				EF7E50991FB9123F0C30D2A6 /* FreePotatoApp.swift in Sources */,
+				C1C0EEF86332967E505500AC /* HomeView.swift in Sources */,
+				DBEE72F8FE22CFC274D32DE8 /* LibraryView.swift in Sources */,
+				D30D9B5BA5903FE906EE8D53 /* Models.swift in Sources */,
+				1C47F6DDB595D8D32C35C9AE /* PostDetailView.swift in Sources */,
+				7CB0F5C909D1C59B05F2B6D6 /* PostDocument.swift in Sources */,
+				2041B512377F8B67EACEEA92 /* RootView.swift in Sources */,
+				04A36961BF5D8C0431B60BC4 /* SearchView.swift in Sources */,
+				7B3CFFE120F3C69375251F06 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AD44DAEF971AF886A1BDD00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45F968AA548258DFE28A5392 /* SmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		93DCB90D1EAA9E7C3E1444BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 33CF6E399578917DED34A0E6 /* FreePotato */;
+			targetProxy = 134935795B26603AFF19A880 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		08B72B7D901D3CC26F885221 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1654E875558305A180327AE9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.freepotato.reader.uitests;
+				PRODUCT_NAME = FreePotatoUITests;
+				TEST_TARGET_NAME = FreePotato;
+			};
+			name = Debug;
+		};
+		4E84CE85620F588BAF7D6520 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FreePotato/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.freepotato.reader;
+				PRODUCT_NAME = FreePotato;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7563749846ADCC0A5F7B33FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.freepotato.reader.uitests;
+				PRODUCT_NAME = FreePotatoUITests;
+				TEST_TARGET_NAME = FreePotato;
+			};
+			name = Release;
+		};
+		7C0B5EBE4151B4933EC90489 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FreePotato/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.freepotato.reader;
+				PRODUCT_NAME = FreePotato;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BD50AF48AF38DCA17A10ADF3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2B24407CDBF705B852EE431C /* Build configuration list for PBXNativeTarget "FreePotato" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E84CE85620F588BAF7D6520 /* Debug */,
+				7C0B5EBE4151B4933EC90489 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C13140AE28EBF886121246C5 /* Build configuration list for PBXProject "FreePotato" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BD50AF48AF38DCA17A10ADF3 /* Debug */,
+				08B72B7D901D3CC26F885221 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E2D1D3C4F28AD1A8C332FE4C /* Build configuration list for PBXNativeTarget "FreePotatoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1654E875558305A180327AE9 /* Debug */,
+				7563749846ADCC0A5F7B33FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 90896FBFD36B5F686D6273FA /* Project object */;
+}

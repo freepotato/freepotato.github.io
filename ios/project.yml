@@ -1,0 +1,72 @@
+name: FreePotato
+options:
+  bundleIdPrefix: io.freepotato
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  FreePotato:
+    type: application
+    platform: iOS
+    sources:
+      - path: FreePotato
+    info:
+      path: FreePotato/Info.plist
+      properties:
+        CFBundleDisplayName: 自由土豆
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+    settings:
+      base:
+        PRODUCT_NAME: FreePotato
+        PRODUCT_BUNDLE_IDENTIFIER: io.freepotato.reader
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        ALWAYS_SEARCH_USER_PATHS: NO
+        SUPPORTS_MACCATALYST: NO
+
+  FreePotatoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: FreePotatoUITests
+    dependencies:
+      - target: FreePotato
+    settings:
+      base:
+        PRODUCT_NAME: FreePotatoUITests
+        PRODUCT_BUNDLE_IDENTIFIER: io.freepotato.reader.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: FreePotato
+
+schemes:
+  FreePotato:
+    build:
+      targets:
+        FreePotato: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - FreePotatoUITests
