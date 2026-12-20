@@ -19,6 +19,8 @@
   const treeToggle = document.querySelector('[data-tree-toggle]');
   const SVGNS = 'http://www.w3.org/2000/svg';
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const compactQuery = window.matchMedia('(max-width: 720px)');
+  const isCompactLayout = () => compactQuery.matches;
 
   const state = {
     mode: 'tree',
@@ -553,17 +555,26 @@
           selectTreeNode(node);
           node.expanded = !node.expanded;
           renderTree({ fit: false });
-          showDomainPanel(node);
-          if (window.matchMedia('(max-width: 720px)').matches) {
+          if (isCompactLayout()) {
+            // 手机上只用点击展开脉络，不弹卡片，避免遮住节点
+            hidePanel();
             requestAnimationFrame(() => {
               if (node.expanded) fitSubtree(node, { path: false });
               else fitNodes(layoutTree().nodes, { animate: true });
             });
+          } else {
+            showDomainPanel(node);
           }
         } else if (node.type === 'root') {
           selectTreeNode(node);
-          showRootPanel();
+          if (isCompactLayout()) hidePanel();
+          else showRootPanel();
         } else {
+          // 手机上没有双击，点标题直接进入文章
+          if (isCompactLayout()) {
+            window.location.href = node.post.url;
+            return;
+          }
           selectTreeNode(node);
           showPostPanel(node.post);
         }
@@ -763,6 +774,11 @@
       group.addEventListener('mouseleave', clearGraphFocus);
       group.addEventListener('click', (event) => {
         event.stopPropagation();
+        // 手机上点标题直接进入文章，不弹卡片
+        if (isCompactLayout()) {
+          window.location.href = node.post.url;
+          return;
+        }
         selectGraphNode(node);
         showPostPanel(node.post);
       });
