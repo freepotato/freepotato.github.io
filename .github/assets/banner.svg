@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="free potato · 自由土豆，一个原子化的个人知识库">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfcf8"/>
+      <stop offset="0.55" stop-color="#faf9f6"/>
+      <stop offset="1" stop-color="#f5f2ea"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#93c1ab" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#93c1ab" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c9a24a" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#c9a24a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="potato" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#e7d093"/>
+      <stop offset="1" stop-color="#c9a24a"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="1280" height="400" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1278.5" height="398.5" rx="22" fill="url(#card)" stroke="#e8e3d7" stroke-width="1.5"/>
+
+  <g clip-path="url(#frame)">
+    <circle cx="1010" cy="196" r="230" fill="url(#glow)"/>
+    <circle cx="196" cy="352" r="180" fill="url(#warm)"/>
+
+    <!-- 左侧文字 -->
+    <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Source Han Sans SC','Segoe UI',sans-serif">
+      <text x="84" y="116" font-size="13" letter-spacing="7.4" fill="#4f7a66" fill-opacity="0.9">FREE POTATO</text>
+      <text x="82" y="216" font-size="86" font-weight="700" letter-spacing="4" fill="#23221f">自由土豆</text>
+      <rect x="84" y="240" width="132" height="3" rx="1.5" fill="#c9a24a" fill-opacity="0.75"/>
+      <text x="84" y="292" font-size="24" letter-spacing="1.2" fill="#5f5c54">把零散的知识，连成一片。</text>
+      <text x="84" y="336" font-size="16" letter-spacing="0.6" fill="#97938a">一个原子化的个人知识库　·　认知 / 兴趣 / 事业</text>
+    </g>
+
+    <!-- 右侧星图 -->
+    <g stroke-linecap="round">
+      <g stroke="#c9d5cb" stroke-width="1.2" fill="none">
+        <path d="M1000 200L880 96"/>
+        <path d="M1000 200L912 312"/>
+        <path d="M1000 200L1128 210"/>
+        <g stroke-opacity="0.5">
+          <path d="M880 96L1128 210"/>
+          <path d="M880 96L912 312"/>
+          <path d="M912 312L1128 210"/>
+          <path d="M880 96L836 44"/>
+          <path d="M880 96L796 132"/>
+          <path d="M912 312L848 352"/>
+          <path d="M912 312L1000 344"/>
+          <path d="M1128 210L1186 132"/>
+          <path d="M1128 210L1188 296"/>
+        </g>
+      </g>
+
+      <g fill="#b9b3a4" fill-opacity="0.85">
+        <circle cx="836" cy="44" r="2.8"/>
+        <circle cx="796" cy="132" r="2.4"/>
+        <circle cx="848" cy="352" r="2.8"/>
+        <circle cx="1000" cy="344" r="2.4"/>
+        <circle cx="1186" cy="132" r="2.8"/>
+        <circle cx="1188" cy="296" r="2.4"/>
+      </g>
+
+      <ellipse cx="1000" cy="200" rx="44" ry="33" transform="rotate(-14 1000 200)" fill="url(#potato)" stroke="#b8944a" stroke-width="1.2"/>
+      <ellipse cx="984" cy="192" rx="4.6" ry="3.4" transform="rotate(-14 984 192)" fill="#a8813a" fill-opacity="0.75"/>
+      <ellipse cx="1014" cy="212" rx="4" ry="3" transform="rotate(-14 1014 212)" fill="#a8813a" fill-opacity="0.7"/>
+      <ellipse cx="1004" cy="184" rx="3.2" ry="2.4" transform="rotate(-14 1004 184)" fill="#a8813a" fill-opacity="0.55"/>
+
+      <g fill="#4f7a66">
+        <circle cx="880" cy="96" r="6"/>
+        <circle cx="912" cy="312" r="6"/>
+        <circle cx="1128" cy="210" r="6"/>
+      </g>
+
+      <g font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Segoe UI',sans-serif" font-size="16.5" fill="#4f7a66" fill-opacity="0.95">
+        <text x="897" y="102">认知</text>
+        <text x="929" y="318">兴趣</text>
+        <text x="1145" y="216">事业</text>
+      </g>
+
+      <g stroke="#8fb3a0" stroke-width="1.1" stroke-opacity="0.45">
+        <path d="M756 62v14M749 65.5l14 7M763 65.5l-14 7"/>
+        <path d="M1204 330v12M1198 333l12 6M1210 333l-12 6"/>
+        <path d="M950 32v10M945 34.5l10 5M955 34.5l-10 5"/>
+      </g>
+    </g>
+  </g>
+</svg>
