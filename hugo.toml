@@ -11,7 +11,7 @@ disableKinds = ["taxonomy", "term"]
 [outputs]
 home = ["HTML", "RSS", "JSON", "appfeed"]
 
-# App 全量数据：/posts.json（含正文，供 iOS 客户端离线缓存）
+# App 全量数据：/posts.json（含正文，供客户端离线缓存）
 [outputFormats.appfeed]
 mediaType = "application/json"
 baseName = "posts"

@@ -45,9 +45,9 @@ description: "free potato 的内容结构、数据入口与抓取建议。"
 
 这些参数只影响前端呈现，页面本身是同一份。
 
-## 给 iOS App（freepotato）
+## 给客户端 App（freepotato）
 
-网站是 App 的唯一数据源，线上地址 `https://freepotato.github.io/`，App 只需要 `/posts.json` 一个接口。
+网站是客户端的唯一数据源，线上地址 `https://freepotato.github.io/`，只需要 `/posts.json` 一个接口。
 
 - 启动：读本地缓存的 `/posts.json`，立刻渲染列表，不等待网络。
 - 刷新：请求 `/posts.json`，比对 `generated` 或每篇 `updated`，有变化才替换缓存。
