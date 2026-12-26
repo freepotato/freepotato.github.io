@@ -2482,7 +2482,12 @@ body.overlay-open { overflow: hidden; }
 
 .potato-hole.is-placed { display: block; }
 
-.potato-hole svg { display: block; width: 100%; height: 100%; }
+.potato-hole-a { aspect-ratio: 640 / 523; }
+.potato-hole-b { aspect-ratio: 640 / 405; }
+
+.potato-hole img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.potato-hole-a img { transform: rotate(-7deg); }
+.potato-hole-b img { transform: rotate(9deg); }
 
 .hero-tail-text {
   position: relative;
@@ -2519,23 +2524,27 @@ body.overlay-open { overflow: hidden; }
   pointer-events: none;
 }
 
-.hero-deco svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 2px rgba(40, 32, 24, .16)); }
+.hero-deco svg,
+.hero-deco img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(40, 32, 24, .18)); }
 
 html[data-winter="on"] .hero-deco { display: block; }
 
 .hero-santa {
-  left: -0.13em;
-  top: -0.48em;
-  width: 1.05em;
-  height: 0.8em;
-  transform: rotate(-6deg);
+  left: 0.02em;
+  top: -0.45em;
+  width: 0.88em;
+  height: auto;
+  aspect-ratio: 640 / 531;
+  transform: rotate(-8deg);
 }
 
 .hero-scarf {
-  left: -0.08em;
-  top: 0.7em;
-  width: 1.32em;
-  height: 0.84em;
+  left: 0.02em;
+  top: 0.78em;
+  width: 0.56em;
+  height: auto;
+  aspect-ratio: 499 / 640;
+  transform: rotate(-4deg);
 }
 
 #snow-canvas {
@@ -2549,7 +2558,7 @@ html[data-winter="on"] .hero-deco { display: block; }
 
 
 .hero-sub {
-  margin: 17px 0 0;
+  margin: 28px 0 0;
   font-size: 13.5px;
   letter-spacing: .04em;
   color: var(--muted);

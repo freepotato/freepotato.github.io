@@ -455,41 +455,38 @@
     }
   });
 
-  /* ---------- 标题里的土豆：坐在两个 t 的尖顶上 ---------- */
+  /* ---------- 标题贴图：帽子戴在 f 上、围巾挂在 p 的圈下、土豆坐在两个 t 上 ---------- */
   (() => {
+    const lead = document.querySelector('.hero-word-lead');
     const tail = document.querySelector('.hero-word-tail');
-    if (!tail) return;
+    if (!lead || !tail) return;
+    const santa = document.querySelector('[data-deco-santa]');
+    const scarf = document.querySelector('[data-deco-scarf]');
     const holes = Array.from(tail.querySelectorAll('.potato-hole'));
-    if (holes.length < 2) return;
 
-    const place = () => {
-      const textHost = tail.querySelector('.hero-tail-text') || tail;
+    // 用相同字体在 canvas 上测量指定字母的字形轮廓与页面坐标
+    const analyzeGlyph = (host, index) => {
+      const textHost = host.querySelector('.hero-tail-text') || host;
       const node = Array.from(textHost.childNodes)
-        .find((item) => item.nodeType === 3 && item.textContent.indexOf('t') !== -1);
-      if (!node) return;
+        .find((item) => item.nodeType === 3 && item.textContent.length > index);
+      if (!node) return null;
       const text = node.textContent;
-      const indices = [];
-      for (let i = 0; i < text.length; i += 1) {
-        if (text[i] === 't') indices.push(i);
-      }
-      if (indices.length < 2) return;
+      if (index >= text.length) return null;
 
       const style = getComputedStyle(textHost);
       const fontSize = parseFloat(style.fontSize);
-      if (!fontSize) return;
+      if (!fontSize) return null;
       const font = `${style.fontStyle} ${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
 
-      // 用等宽零高探针取页面基线
       const probe = document.createElement('span');
       probe.style.cssText = 'display:inline-block;width:0;height:0;';
       node.parentNode.insertBefore(probe, node.nextSibling);
       const baselinePage = probe.getBoundingClientRect().bottom;
       probe.remove();
 
-      // 在 canvas 上以相同字体画出同一条文字，量出每个 t 的字形顶端
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      if (!ctx) return null;
       ctx.font = font;
       const metrics = ctx.measureText('t');
       const ascent = metrics.fontBoundingBoxAscent || fontSize * 0.8;
@@ -509,62 +506,106 @@
       const alphaAt = (x, y) => pixels[(y * canvas.width + x) * 4 + 3];
       const prefix = (idx) => ctx.measureText(text.slice(0, idx)).width;
 
-      const box = tail.getBoundingClientRect();
       const range = document.createRange();
+      range.setStart(node, index);
+      range.setEnd(node, index + 1);
+      const rect = range.getBoundingClientRect();
+      if (!rect.width) return null;
 
-      indices.slice(0, 2).forEach((index, order) => {
-        range.setStart(node, index);
-        range.setEnd(node, index + 1);
-        const rect = range.getBoundingClientRect();
-        if (!rect.width) return;
+      const x0 = Math.max(0, Math.floor(originX + prefix(index) - 3));
+      const x1 = Math.min(canvas.width, Math.ceil(originX + prefix(index + 1) + 3));
 
-        const x0 = Math.max(0, Math.floor(originX + prefix(index) - 2));
-        const x1 = Math.min(canvas.width, Math.ceil(originX + prefix(index + 1) + 2));
-
-        let minX = canvas.width;
-        let maxX = -1;
-        let minY = canvas.height;
-        for (let y = 0; y < canvas.height; y += 1) {
-          for (let x = x0; x < x1; x += 1) {
-            if (alphaAt(x, y) > 24) {
-              if (x < minX) minX = x;
-              if (x > maxX) maxX = x;
-              if (y < minY) minY = y;
-            }
+      let minX = canvas.width;
+      let maxX = -1;
+      let minY = canvas.height;
+      for (let y = 0; y < canvas.height; y += 1) {
+        for (let x = x0; x < x1; x += 1) {
+          if (alphaAt(x, y) > 24) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
           }
         }
-        if (maxX < 0) return;
+      }
+      if (maxX < 0) return null;
 
-        // 取字形最上面几行像素的平均横坐标，作为 t 的尖端
-        let tipSum = 0;
-        let tipCount = 0;
-        for (let y = minY; y <= minY + 3 && y < canvas.height; y += 1) {
-          for (let x = x0; x < x1; x += 1) {
-            if (alphaAt(x, y) > 24) {
-              tipSum += x;
-              tipCount += 1;
-            }
-          }
+      // 字形最上方几行像素的平均横坐标，作为字母尖端
+      let tipSum = 0;
+      let tipCount = 0;
+      for (let y = minY; y <= minY + 3 && y < canvas.height; y += 1) {
+        for (let x = x0; x < x1; x += 1) {
+          if (alphaAt(x, y) > 24) { tipSum += x; tipCount += 1; }
         }
+      }
 
-        const offsetX = rect.left - (originX + prefix(index));
-        const offsetY = baselinePage - originY;
-        const tipX = (tipCount ? tipSum / tipCount : (minX + maxX) / 2) + offsetX;
-        const tipY = minY + offsetY;
+      const offsetX = rect.left - (originX + prefix(index));
+      const offsetY = baselinePage - originY;
+      return {
+        fontSize,
+        box: host.getBoundingClientRect(),
+        baseline: baselinePage,
+        minX: minX + offsetX,
+        maxX: maxX + offsetX,
+        tipX: (tipCount ? tipSum / tipCount : (minX + maxX) / 2) + offsetX,
+        tipY: minY + offsetY
+      };
+    };
 
-        const width = fontSize * 0.3;
-        const height = width * 0.8;
+    const place = () => {
+      if (santa) {
+        const f = analyzeGlyph(lead, 0);
+        if (f) {
+          const w = f.fontSize * 0.88;
+          const h = santa.offsetHeight || w * (531 / 640);
+          santa.style.width = w + 'px';
+          // 帽檐压在 f 顶端，像真正戴在头上
+          const brimBottom = f.tipY + f.fontSize * 0.055;
+          const centerX = f.tipX + f.fontSize * 0.02;
+          santa.style.left = (centerX - w * 0.52 - f.box.left) + 'px';
+          santa.style.top = (brimBottom - h - f.box.top) + 'px';
+          santa.classList.add('is-placed');
+        }
+      }
+
+      if (scarf) {
+        const p = analyzeGlyph(tail, 0);
+        if (p) {
+          const w = p.fontSize * 0.56;
+          const h = scarf.offsetHeight || w * (640 / 499);
+          scarf.style.width = w + 'px';
+          // 领圈挂在 p 的圆圈下方，两条流苏自然垂下
+          const bowlCenterX = (p.minX + p.maxX) / 2;
+          const topY = p.baseline;
+          scarf.style.left = (bowlCenterX - w * 0.5 - p.box.left) + 'px';
+          scarf.style.top = (topY - p.box.top) + 'px';
+          scarf.classList.add('is-placed');
+        }
+      }
+
+      const tIndices = [];
+      const tailText = (tail.querySelector('.hero-tail-text') || tail).textContent;
+      for (let i = 0; i < tailText.length; i += 1) {
+        if (tailText[i] === 't') tIndices.push(i);
+      }
+      const tWidths = [0.36, 0.32];
+      tIndices.slice(0, 2).forEach((index, order) => {
         const hole = holes[order];
-        hole.style.width = width + 'px';
-        hole.style.height = height + 'px';
-        hole.style.left = (tipX - width / 2 - box.left) + 'px';
-        hole.style.top = (tipY - height + 6 - box.top) + 'px';
+        if (!hole) return;
+        const glyph = analyzeGlyph(tail, index);
+        if (!glyph) return;
+        const w = glyph.fontSize * tWidths[order];
+        hole.style.width = w + 'px';
+        const h = hole.offsetHeight;
+        hole.style.left = (glyph.tipX - w / 2 - glyph.box.left) + 'px';
+        hole.style.top = (glyph.tipY - h + 8 - glyph.box.top) + 'px';
         hole.classList.add('is-placed');
       });
     };
 
     place();
     window.addEventListener('resize', place);
+    window.addEventListener('load', place);
+    window.addEventListener('hero-deco-refresh', place);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(place).catch(() => {});
     }
@@ -660,6 +701,7 @@
     }
     if (on && !reduceMotion.matches) startSnow();
     else stopSnow();
+    window.dispatchEvent(new Event('hero-deco-refresh'));
   };
 
   if (winterToggle) {
